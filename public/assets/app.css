@@ -3,7 +3,7 @@
 /* 兜底：hidden 属性必须生效（弹窗等用 hidden 控制显隐，防止被 display 规则覆盖） */
 [hidden]{display:none!important}
 html{min-height:100%;-webkit-text-size-adjust:100%;text-size-adjust:100%}
-body{font-family:'Noto Sans SC',sans-serif;min-height:100vh;min-height:100dvh;overflow-x:hidden;}
+body{font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans SC',sans-serif;min-height:100vh;min-height:100dvh;overflow-x:hidden;}
 .bg{position:fixed;inset:0;z-index:0;overflow:hidden}
 .bg::before{content:"";position:absolute;inset:-4%;background-image:url('/images/moren.jpg');background-image:image-set(url('/images/moren.webp') type('image/webp'), url('/images/moren.jpg') type('image/jpeg'));background-position:center;background-size:cover;background-repeat:no-repeat;animation:drift 30s ease-in-out infinite alternate;}
 @keyframes drift{0%{transform:scale(1.06) translate(0,0)}100%{transform:scale(1.1) translate(-1.5%,-1%)}}
