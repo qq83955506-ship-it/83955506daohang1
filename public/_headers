@@ -1,0 +1,6 @@
+/assets/*
+  Cache-Control: public, max-age=604800, immutable
+/images/*
+  Cache-Control: public, max-age=604800, immutable
+/favicon.ico
+  Cache-Control: public, max-age=604800, immutable
