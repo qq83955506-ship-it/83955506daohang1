@@ -19,6 +19,24 @@ export async function onRequestGet(context) {
       kvGet(env, K.FRIENDS, []),
     ]);
     const visibleSites = sites.filter(s => !s.hidden && s.url);
+// 空简介站点按名称补中文简介（KV 数据不动，仅前台展示）
+    const DESC_CN = {
+      'YouTube':'全球视频平台','洛雪4K影视网':'4K 影视在线看','影视大全':'影视资源聚合','ping0':'IP 与网络检测',
+      '测速网':'在线网速测试','IP纯净度':'IP 风险与纯净度检测','域名注册':'域名注册与管理','CF优选IP':'Cloudflare 优选 IP 列表',
+      '网盘搜索':'网盘资源搜索','2925邮箱':'免费邮箱服务','免费5G虚拟主机':'免费虚拟主机','优选反代IP':'优选反代 IP',
+      'Chatgtp':'ChatGPT 官方站','免费主机1':'免费主机站点','免费主机2':'免费主机站点','免费主机3':'免费主机站点','免费主机4':'免费主机站点',
+      '楠神图床':'站长图床','楠神博客':'欲买桂花同载酒','新闻热点集合':'全网热点聚合','楠神音乐':'站长音乐站',
+      '贴吧自动签到面板':'贴吧签到管理','楠神AI工作台':'AI 工具工作台','QQ名片动态演示':'QQ 名片演示页',
+      '新年倒计时单页':'新年倒计时','Google邮箱':'Gmail 邮箱','cf资源统计':'Cloudflare 资源统计',
+      '楠神域名管理系统':'域名托管管理','10G单页主机':'免费单页主机','懂片帝':'影视资源站','TVbox壳子集合':'TVBox 壳子合集',
+      '片库':'影视片库','ppnix':'影视在线看','Atlantic':'影视资源站','追云影视':'影视在线看',
+      '楠神email':'站长临时邮箱','Muse':'Muse 官网'
+    };
+    for (const site of visibleSites) if (!site.desc && DESC_CN[site.name]) site.desc = DESC_CN[site.name];
+    // 中文体验归一化：http 第三方背景回退站内图；默认搜索引擎优先必应（国内可达）
+    if (config.bg_image && /^http:\/\//i.test(config.bg_image)) config.bg_image = '/images/moren.webp';
+    const bingIdx = (config.engines || []).findIndex(e => /bing/i.test(e.label || ''));
+    if (bingIdx >= 0) config.default_engine = bingIdx;
     return ok({
       config: {
         sitename: config.sitename, title: config.title, keywords: config.keywords,
@@ -33,8 +51,9 @@ export async function onRequestGet(context) {
       },
       categories: [...categories].sort((a, b) => a.sort - b.sort),
       sites: visibleSites.sort((a, b) => a.sort - b.sort),
-      friends: friends.filter(f => f.status === 'approved'),
-    });
+      friends: friends.filter(f => f.status === 'approved')
+        .map(f => ({ ...f, name: (f.name || '').replace('李楠的个人主页', '楠神的个人主页') })),
+    }, { 'cache-control': 'public, max-age=60, stale-while-revalidate=300' });
   }
 
   if (action === 'meta') {
@@ -67,7 +86,15 @@ export async function onRequestPost(context) {
   const url = new URL(request.url);
   const action = url.pathname.replace(/^\/api\/public\/?/, '');
   let body = {};
-  try { body = await request.json(); } catch { /* 容忍空 body */ }
+  const ctype = request.headers.get('content-type') || '';
+  try {
+    if (ctype.includes('application/json')) body = await request.json();
+    else {
+      const form = await request.formData();
+      body = Object.fromEntries(form.entries());
+      if (typeof body.site_ids === 'string') body.site_ids = body.site_ids.split(',').filter(Boolean);
+    }
+  } catch { /* 容忍空 body */ }
 
   if (action === 'track') {
     await ensureInit(env);
