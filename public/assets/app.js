@@ -16,7 +16,6 @@
     return [
       url.replace(/\/+$/, '') + '/favicon.ico',
       'https://favicon.im/' + host + '?larger=true',
-      'https://www.google.com/s2/favicons?domain_url=' + encodeURIComponent(url) + '&sz=64',
     ];
   }
   function track(body) {
@@ -40,6 +39,7 @@
 
     // 背景图 + 遮罩透明度
     var bg = config.bg_image || '/images/moren.webp';
+    if (/^http:\/\//i.test(bg)) bg = '/images/moren.webp'; // http 第三方背景会被 https 页面拦截，回退站内图
     var style = document.createElement('style');
     style.textContent = '.bg::before{background-image:url(' + JSON.stringify(bg) + ')!important;background-image:image-set(url(' + JSON.stringify(bg) + ') type("image/webp"), url(' + JSON.stringify(bg) + ') type("image/jpeg"))!important;animation:none}' +
       '.overlay{background:linear-gradient(145deg,rgba(8,18,50,' + (config.overlay_opacity / 100) + '),rgba(12,25,65,' + (config.overlay_opacity / 100 * 0.77) + ') 50%,rgba(5,12,40,' + (config.overlay_opacity / 100 * 1.08) + '))}';
