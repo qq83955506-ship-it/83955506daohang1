@@ -97,3 +97,45 @@ td .url-cell{max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:
   .main{padding:18px 14px}
   .form-grid{grid-template-columns:1fr}
 }
+
+/* 2026-12-25 视觉层：与前台同色系，登录页毛玻璃，后台保持浅色易读 */
+:root{
+  --font:-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif;
+  --ink:#1c2b3a;--ink-2:#5b6b7c;--ink-3:#8a99a9;
+  --accent:#2f7fc4;--accent-hover:#256da9;
+  --line:#e3eaf1;--bg:#eef3f8;--surface:#fff;
+  --r:14px;--ease:cubic-bezier(.22,1,.36,1);
+}
+html,body{overflow-x:clip}
+body{font-family:var(--font);background:var(--bg);color:var(--ink)}
+.login-layer{background:linear-gradient(180deg,rgba(6,13,22,.55),rgba(6,13,22,.72)),url('/images/moren.webp') center/cover no-repeat;padding:20px}
+.login-card{width:min(400px,100%);background:rgba(255,255,255,.82);border:1px solid rgba(255,255,255,.65);border-radius:22px;padding:36px 32px;box-shadow:0 24px 64px rgba(2,8,16,.35);backdrop-filter:blur(22px) saturate(1.5);-webkit-backdrop-filter:blur(22px) saturate(1.5)}
+.login-card h1{color:var(--ink);letter-spacing:.02em}
+.login-card>p{color:var(--ink-2)}
+.login-card label{color:var(--ink-2)}
+.login-card input{height:46px;border-color:#cfdce8;border-radius:12px;background:rgba(255,255,255,.9);font-size:15px}
+.login-card input:focus{border-color:var(--accent);box-shadow:0 0 0 4px rgba(47,127,196,.16)}
+.sidebar{border-right-color:var(--line)}
+.brand{color:var(--ink)}
+.brand-ico{width:26px;height:26px;object-fit:contain;border-radius:7px}
+.menu-group-title,.menu-item{transition:background-color .18s var(--ease),color .18s var(--ease)}
+.menu-item{min-height:38px}
+.menu-item.active{background:#e8f2fb;color:var(--accent-hover)}
+.card-box,.stat-card{border-color:var(--line);border-radius:var(--r);box-shadow:0 6px 20px rgba(28,43,58,.05)}
+.field input,.field select,.field textarea{border-color:#cfdce8;border-radius:10px;min-height:42px}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(47,127,196,.14)}
+.btn{height:42px;border-radius:11px;transition:background-color .18s var(--ease),color .18s var(--ease),border-color .18s var(--ease)}
+.btn-primary{background:var(--accent)}
+.btn-primary:hover{background:var(--accent-hover)}
+.btn-sm{height:34px}
+.switch-row input[type=checkbox]{accent-color:var(--accent)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(max-width:860px){
+  .login-card{padding:30px 22px}
+  .menu-item{min-height:44px}
+  .btn{min-height:44px}
+  .btn-sm{min-height:36px}
+}
+@media(prefers-reduced-motion:reduce){
+  .btn,.menu-group-title,.menu-item{transition:none!important}
+}
