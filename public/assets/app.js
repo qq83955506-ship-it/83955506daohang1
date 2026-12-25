@@ -42,7 +42,7 @@
     if (/^http:\/\//i.test(bg)) bg = '/images/moren.webp'; // http 第三方背景会被 https 页面拦截，回退站内图
     var style = document.createElement('style');
     style.textContent = '.bg::before{background-image:url(' + JSON.stringify(bg) + ')!important;background-image:image-set(url(' + JSON.stringify(bg) + ') type("image/webp"), url(' + JSON.stringify(bg) + ') type("image/jpeg"))!important;animation:none}' +
-      '.overlay{background:linear-gradient(145deg,rgba(8,18,50,' + (config.overlay_opacity / 100) + '),rgba(12,25,65,' + (config.overlay_opacity / 100 * 0.77) + ') 50%,rgba(5,12,40,' + (config.overlay_opacity / 100 * 1.08) + '))}';
+      '.overlay{background:linear-gradient(180deg,rgba(6,13,22,' + (config.overlay_opacity / 100 * 0.82) + '),rgba(6,13,22,' + (config.overlay_opacity / 100 * 0.62) + ') 42%,rgba(6,13,22,' + (config.overlay_opacity / 100 * 1.12) + '))}';
     document.head.appendChild(style);
 
     // 时钟样式
@@ -122,14 +122,15 @@
     data.categories.forEach(function (cat) {
       var items = data.sites.filter(function (s) { return s.cat === cat.id; });
       if (!items.length) return;
-      html += '<div class="sec"><div class="sec-hd"><div class="dot"></div>' +
-        '<span style="font-size:.9rem">' + esc(cat.icon || '⭐') + '</span>' +
-        '<span class="sec-title">' + esc(cat.name) + '</span><div class="sec-line"></div></div>' +
+      html += '<div class="sec"><div class="sec-hd">' +
+        '<h2 class="sec-title">' + esc(cat.name) + '</h2>' +
+        '<span class="sec-count">' + items.length + '</span><div class="sec-line"></div></div>' +
         '<div class="grid">' + items.map(function (s) { return cardHtml(s); }).join('') + '</div></div>';
     });
     if (data.friends.length) {
-      html += '<div class="sec"><div class="sec-hd"><div class="dot"></div>' +
-        '<span style="font-size:.9rem">🔗</span><span class="sec-title">友情链接</span><div class="sec-line"></div></div>' +
+      html += '<div class="sec"><div class="sec-hd">' +
+        '<h2 class="sec-title">友情链接</h2>' +
+        '<span class="sec-count">' + data.friends.length + '</span><div class="sec-line"></div></div>' +
         '<div class="grid">' + data.friends.map(function (f) { return cardHtml(f); }).join('') + '</div></div>';
     }
     wrap.innerHTML = html;
@@ -393,6 +394,6 @@
       .then(function (r) { if (r.code === 1) renderStats(r.data); })
       .catch(function () {});
   }).catch(function (e) {
-    $('sections').innerHTML = '<div class="sec"><div class="sec-hd"><div class="dot"></div><span class="sec-title">加载失败：' + esc(e.message) + '</span><div class="sec-line"></div></div></div>';
+    $('sections').innerHTML = '<div class="sec"><div class="sec-hd"><span class="sec-title">加载失败：' + esc(e.message) + '</span><div class="sec-line"></div></div></div>';
   });
 })();
